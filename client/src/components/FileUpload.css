@@ -1,0 +1,136 @@
+/* Brutalist Upload Panel */
+.upload-panel {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--panel-bg);
+  border: 4px solid var(--panel-border);
+  box-shadow: var(--solid-shadow);
+  position: relative;
+}
+
+.upload-panel-header {
+  background: var(--neon-cyan);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid var(--panel-border);
+}
+
+.upload-panel-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #000;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.upload-panel-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(0,0,0,0.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Drag-Drop Zone */
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 30px;
+  cursor: pointer;
+  border-bottom: 4px solid var(--panel-border);
+  transition: background 0.2s ease;
+}
+
+.upload-dropzone:hover {
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.upload-dropzone input[type="file"] {
+  display: none;
+}
+
+.dropzone-icon {
+  font-size: 3rem;
+  color: var(--neon-cyan);
+  line-height: 1;
+  animation: floatUp 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.dropzone-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-main);
+}
+
+.dropzone-text strong {
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.dropzone-text span {
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+}
+
+.dropzone-filename {
+  font-size: 1rem;
+  color: var(--neon-green);
+  letter-spacing: 1px;
+}
+
+/* Submit Button */
+.upload-submit-btn {
+  background: var(--neon-green);
+  color: #000;
+  border: none;
+  border-top: 4px solid var(--panel-border);
+  padding: 22px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  width: 100%;
+}
+
+.upload-submit-btn:hover:not(:disabled) {
+  background: var(--neon-cyan);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3);
+}
+
+.upload-submit-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.upload-submit-btn:disabled {
+  background: var(--panel-border);
+  color: rgba(255,255,255,0.3);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
